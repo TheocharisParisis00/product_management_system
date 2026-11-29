@@ -27,7 +27,8 @@ let products = [
 ];
 const productList = document.getElementById("product-list");
 const productForm = document.getElementById("product-form");
-
+const submitBtn = productForm.querySelector('button[type = "submit"]');
+let editingProductId = null;
 //functions
 function deleteProduct(id) {
   products = products.filter((product) => {
@@ -36,11 +37,26 @@ function deleteProduct(id) {
 
   renderingProducts();
 }
+
+function editProduct(id) {
+  const targetProduct = products.find((product) => product.id === id);
+  if (!targetProduct) {
+    return;
+  }
+  console.log(editingProductId);
+  editingProductId = targetProduct.id;
+  console.log(editingProductId);
+  document.getElementById("product-name").value = targetProduct.name;
+  document.getElementById("product-price").value = targetProduct.price;
+  document.getElementById("product-quantity").value = targetProduct.quantity;
+  document.getElementById("product-category").value = targetProduct.category;
+  submitBtn.textContent = "Save changes";
+}
+
 function renderingProducts() {
   productList.innerHTML = "";
   products.forEach((product) => {
     const row = document.createElement("tr");
-
     row.innerHTML = `
     <td>${product.id}</td>
     <td>${product.name}</td>
@@ -48,23 +64,25 @@ function renderingProducts() {
     <td>${product.quantity}</td>
     <td>${product.category}</td>
     <td>${product.isAvailable ? "In Stock" : "Out of Stock"}</td>
-    <td>s
+    <td>
       <button class="edit-btn">Edit</button>
       <button class="delete-btn">Delete</button>
     </td>`;
-
     productList.appendChild(row);
     const deleteBtn = row.querySelector(".delete-btn");
     deleteBtn.addEventListener("click", () => {
       deleteProduct(product.id);
       console.log(products);
     });
+    const editBtn = row.querySelector(".edit-btn");
+    editBtn.addEventListener("click", () => {
+      editProduct(product.id);
+    });
   });
 }
 
 //running code
 renderingProducts();
-
 productForm.addEventListener("submit", (event) => {
   event.preventDefault();
   console.log("Form submited");
@@ -76,16 +94,32 @@ productForm.addEventListener("submit", (event) => {
     alert("Invalid product name or category");
     return;
   }
-  const newProduct = {
-    id: Date.now(),
-    name: name,
-    price: price,
-    quantity: quantity,
-    category: category,
-    isAvailable: quantity > 0,
-  };
-
-  products.push(newProduct);
+  if (editingProductId === null) {
+    const newProduct = {
+      id: Date.now(),
+      name: name,
+      price: price,
+      quantity: quantity,
+      category: category,
+      isAvailable: quantity > 0,
+    };
+    products.push(newProduct);
+  } else {
+    const targetProduct = products.find(
+      (product) => product.id === editingProductId,
+    );
+    if (!targetProduct) {
+      alert("Product not Found");
+      return;
+    }
+    targetProduct.name = name;
+    targetProduct.price = price;
+    targetProduct.quantity = quantity;
+    targetProduct.category = category;
+    targetProduct.isAvailable = quantity > 0;
+  }
   renderingProducts();
   productForm.reset();
+  editingProductId = null;
+  submitBtn.textContent = "Add product";
 });
