@@ -1,3 +1,4 @@
+//variables
 let products = [
   {
     id: 0,
@@ -24,9 +25,10 @@ let products = [
     isAvailable: false,
   },
 ];
-
 const productList = document.getElementById("product-list");
+const productForm = document.getElementById("product-form");
 
+//functions
 function deleteProduct(id) {
   products = products.filter((product) => {
     return product.id !== id;
@@ -34,7 +36,6 @@ function deleteProduct(id) {
 
   renderingProducts();
 }
-
 function renderingProducts() {
   productList.innerHTML = "";
   products.forEach((product) => {
@@ -61,4 +62,30 @@ function renderingProducts() {
   });
 }
 
+//running code
 renderingProducts();
+
+productForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  console.log("Form submited");
+  const name = document.getElementById("product-name").value.trim();
+  const price = document.getElementById("product-price").valueAsNumber;
+  const quantity = document.getElementById("product-quantity").valueAsNumber;
+  const category = document.getElementById("product-category").value.trim();
+  if (name === "" || category === "") {
+    alert("Invalid product name or category");
+    return;
+  }
+  const newProduct = {
+    id: Date.now(),
+    name: name,
+    price: price,
+    quantity: quantity,
+    category: category,
+    isAvailable: quantity > 0,
+  };
+
+  products.push(newProduct);
+  renderingProducts();
+  productForm.reset();
+});

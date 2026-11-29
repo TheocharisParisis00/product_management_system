@@ -9,6 +9,35 @@
   <body>
     <header><h1>Product Inventory Dashboard</h1></header>
     <main>
+      <form id="product-form">
+        <input
+          type="text"
+          id="product-name"
+          placeholder="Product name"
+          required
+        />
+        <input
+          type="number"
+          id="product-price"
+          placeholder="Price"
+          min="0"
+          required
+        />
+        <input
+          type="number"
+          id="product-quantity"
+          placeholder="Quantity"
+          min="0"
+          required
+        />
+        <input
+          type="text"
+          id="product-category"
+          placeholder="Category"
+          required
+        />
+        <button type="submit">Add product</button>
+      </form>
       <table>
         <thead>
           <tr>
