@@ -1,4 +1,5 @@
-//variables
+//variables---------------------------------------------------------------
+
 let products = [
   {
     id: 0,
@@ -29,13 +30,16 @@ const productList = document.getElementById("product-list");
 const productForm = document.getElementById("product-form");
 const submitBtn = productForm.querySelector('button[type = "submit"]');
 let editingProductId = null;
-//functions
+
+//functions------------------------------------------------------------
+
 function deleteProduct(id) {
   products = products.filter((product) => {
     return product.id !== id;
   });
 
   renderingProducts();
+  saveProducts();
 }
 
 function editProduct(id) {
@@ -81,7 +85,17 @@ function renderingProducts() {
   });
 }
 
-//running code
+function saveProducts() {
+  localStorage.setItem("products", JSON.stringify(products));
+}
+function loadProducts() {
+  const saveProducts = localStorage.getItem("products");
+  if (saveProducts !== null) {
+    products = JSON.parse(saveProducts);
+  }
+}
+//running code-----------------------------------------------------------------------------
+loadProducts();
 renderingProducts();
 productForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -118,6 +132,7 @@ productForm.addEventListener("submit", (event) => {
     targetProduct.category = category;
     targetProduct.isAvailable = quantity > 0;
   }
+  saveProducts();
   renderingProducts();
   productForm.reset();
   editingProductId = null;
