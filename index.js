@@ -28,6 +28,7 @@ let products = [
 ];
 const productList = document.getElementById("product-list");
 const productForm = document.getElementById("product-form");
+const productSearch = document.getElementById("product-search");
 const submitBtn = productForm.querySelector('button[type = "submit"]');
 let editingProductId = null;
 
@@ -59,6 +60,9 @@ function editProduct(id) {
 
 function renderingProducts() {
   productList.innerHTML = "";
+
+  const query = productSearch.value.trim().toLowerCase();
+
   products.forEach((product) => {
     const row = document.createElement("tr");
     row.innerHTML = `
@@ -98,6 +102,9 @@ function loadProducts() {
 //running code-----------------------------------------------------------------------------
 loadProducts();
 renderingProducts();
+productSearch.addEventListener("input", () => {
+  renderingProducts();
+});
 productForm.addEventListener("submit", (event) => {
   event.preventDefault();
   console.log("Form submited");
