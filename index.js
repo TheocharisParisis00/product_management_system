@@ -88,6 +88,7 @@ function renderingProducts() {
 function saveProducts() {
   localStorage.setItem("products", JSON.stringify(products));
 }
+
 function loadProducts() {
   const saveProducts = localStorage.getItem("products");
   if (saveProducts !== null) {
