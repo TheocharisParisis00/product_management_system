@@ -62,8 +62,12 @@ function renderingProducts() {
   productList.innerHTML = "";
 
   const query = productSearch.value.trim().toLowerCase();
+  const visibleProducts = products.filter((product) => {
+    const productName = product.name.toLowerCase();
+    return productName.includes(query);
+  });
 
-  products.forEach((product) => {
+  visibleProducts.forEach((product) => {
     const row = document.createElement("tr");
     row.innerHTML = `
     <td>${product.id}</td>
