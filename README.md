@@ -4,7 +4,7 @@ A responsive web app for managing a product inventory, built with plain HTML, CS
 
 **[Live demo](https://theocharisparisis00.github.io/product_management_system/)**
 
-![Screenshot of the dashboard](screenshot.png)
+![alt text](<Screenshot 2026-12-24 at 3.01.29 PM.png>)
 
 ## Features
 
