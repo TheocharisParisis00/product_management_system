@@ -3,58 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PMS</title>
+    <title>Product Inventory Dashboard</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header><h1>Product Inventory Dashboard</h1></header>
     <main>
-      <form id="product-form">
-        <input
-          type="text"
-          id="product-name"
-          placeholder="Product name"
-          required
-        />
-        <input
-          type="number"
-          id="product-price"
-          placeholder="Price"
-          min="0"
-          required
-        />
-        <input
-          type="number"
-          id="product-quantity"
-          placeholder="Quantity"
-          min="0"
-          required
-        />
-        <input
-          type="text"
-          id="product-category"
-          placeholder="Category"
-          required
-        />
-        <button type="submit">Add product</button>
-      </form>
-      <label for="product-search">Search by product name</label>
-      <input type="search" id="product-search" />
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Category</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+      <div class="sidebar">
+        <form id="product-form">
+          <label>Name <input type="text" id="product-name" required /></label>
+          <label
+            >Price ($)
+            <input
+              type="number"
+              id="product-price"
+              min="0"
+              step="0.01"
+              required
+          /></label>
+          <label
+            >Quantity
+            <input
+              type="number"
+              id="product-quantity"
+              min="0"
+              step="1"
+              required
+          /></label>
+          <label
+            >Category <input type="text" id="product-category" required
+          /></label>
+          <button type="submit">Add product</button>
+          <button type="button" id="cancel-btn" hidden>Cancel</button>
+        </form>
 
-        <tbody id="product-list"></tbody>
-      </table>
+        <section class="summary" aria-label="Summary">
+          <p>Products: <strong id="total-products">0</strong></p>
+          <p>Inventory value: <strong id="total-value">$0.00</strong></p>
+          <p>Out of stock: <strong id="out-of-stock">0</strong></p>
+        </section>
+
+        <section class="controls" aria-label="Search, filter and sort">
+          <label
+            >Search by name <input type="search" id="product-search"
+          /></label>
+          <label
+            >Category
+            <select id="category-filter"></select
+          ></label>
+          <label
+            >Status
+            <select id="status-filter">
+              <option value="all">All</option>
+              <option value="in">In stock</option>
+              <option value="out">Out of stock</option>
+            </select>
+          </label>
+          <label
+            >Sort by
+            <select id="sort-select">
+              <option value="newest">Newest first</option>
+              <option value="name">Name (A to Z)</option>
+              <option value="price-low">Price (low to high)</option>
+              <option value="price-high">Price (high to low)</option>
+              <option value="quantity">Quantity (low to high)</option>
+            </select>
+          </label>
+        </section>
+      </div>
+
+      <div class="content">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="product-list"></tbody>
+          </table>
+        </div>
+        <p id="empty-message" hidden>No products found.</p>
+      </div>
     </main>
     <script src="index.js"></script>
   </body>
